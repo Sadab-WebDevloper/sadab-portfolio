@@ -32,13 +32,14 @@ Work Experience:
 3. Web Developer Intern at UV Techsoft, Himmatnagar (May 2024 · Summer Internship): Built a Tour and Travel Management System frontend with HTML, CSS, and JavaScript.
 
 Featured Projects:
-1. Jobify: Full-stack job board. Tech: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Cloudinary. Live Demo: https://jobify-umber.vercel.app/
-2. UrbanKick: Sneaker e-commerce. Tech: React, Tailwind CSS, Node.js, MongoDB, Express.js, JWT. Live Demo: https://urbankick.vercel.app/
-3. Food Website: Restaurant site with table reservations. Tech: React, Tailwind CSS, Framer Motion, Vite. Live Demo: https://food-website-pi-ten.vercel.app/
-4. Charity Website: Charity site with event tracking. Tech: Nuxt.js, Vue.js, TypeScript, Tailwind CSS, Framer Motion. Live Demo: https://charity-website-murex.vercel.app/
-5. Fresh Mart: Online grocery platform. Tech: Next.js, React, TypeScript, Tailwind CSS, Framer Motion. Live Demo: https://fresh-mart-iota-one.vercel.app/
-6. Bubble Game: Typing/reflex game. Tech: HTML, CSS, JavaScript. Live Demo: https://bubble-attack.netlify.app/
-7. Neon Wave: Dark-themed music player. Tech: React, Tailwind CSS, Redux Toolkit, Vite. Live Demo: https://neon-wave-six.vercel.app/
+1. Sadzo Food Delivery: Full-stack food delivery platform with a real-time live GPS tracking system, restaurant & dish discovery, and instant order updates. Tech: React.js, Node.js, Express.js, MongoDB, Socket.io, Firebase, Tailwind CSS. Live Demo: https://sadzo-food-delivery-website.vercel.app/
+2. Jobify: Full-stack job board. Tech: React.js, Node.js, Express.js, MongoDB, Tailwind CSS, Cloudinary. Live Demo: https://jobify-umber.vercel.app/
+3. UrbanKick: Sneaker e-commerce. Tech: React, Tailwind CSS, Node.js, MongoDB, Express.js, JWT. Live Demo: https://urbankick.vercel.app/
+4. Food Website: Restaurant site with table reservations. Tech: React, Tailwind CSS, Framer Motion, Vite. Live Demo: https://food-website-pi-ten.vercel.app/
+5. Charity Website: Charity site with event tracking. Tech: Nuxt.js, Vue.js, TypeScript, Tailwind CSS, Framer Motion. Live Demo: https://charity-website-murex.vercel.app/
+6. Fresh Mart: Online grocery platform. Tech: Next.js, React, TypeScript, Tailwind CSS, Framer Motion. Live Demo: https://fresh-mart-iota-one.vercel.app/
+7. Bubble Game: Typing/reflex game. Tech: HTML, CSS, JavaScript. Live Demo: https://bubble-attack.netlify.app/
+8. Neon Wave: Dark-themed music player. Tech: React, Tailwind CSS, Redux Toolkit, Vite. Live Demo: https://neon-wave-six.vercel.app/
 
 If anyone asks how to connect or contact Sadab, give them his email (sadabmamu5@gmail.com) and phone (+91 9510574790) or guide them to use the Contact Form on the website. Keep responses helpful and clean.`
     });

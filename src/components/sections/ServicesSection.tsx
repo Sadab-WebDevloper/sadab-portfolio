@@ -1,77 +1,115 @@
 'use client';
 import { m } from 'framer-motion';
 import { Code2, Smartphone, Layout, Database, Terminal, Server } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const services = [
   {
-    icon: <Code2 size={32} />,
-    title: "Web Development",
-    description: "Building responsive, fast, and SEO-friendly websites using modern frameworks like React and Next.js."
+    index: '01',
+    icon: Code2,
+    title: 'Web Development',
+    description:
+      'Building responsive, fast, and SEO-friendly websites using modern frameworks like React and Next.js.',
   },
   {
-    icon: <Smartphone size={32} />,
-    title: "Mobile App Development",
-    description: "Creating cross-platform mobile applications with React Native that provide native-like experiences."
+    index: '02',
+    icon: Smartphone,
+    title: 'Mobile App Development',
+    description:
+      'Creating cross-platform mobile applications with React Native that provide native-like experiences.',
   },
   {
-    icon: <Layout size={32} />,
-    title: "UI/UX Development",
-    description: "Translating design prototypes into pixel-perfect, interactive, and accessible user interfaces."
+    index: '03',
+    icon: Layout,
+    title: 'UI/UX Development',
+    description:
+      'Translating design prototypes into pixel-perfect, interactive, and accessible user interfaces.',
   },
   {
-    icon: <Database size={32} />,
-    title: "API Integration",
-    description: "Designing and integrating robust RESTful and GraphQL APIs to connect systems seamlessly."
+    index: '04',
+    icon: Database,
+    title: 'API Integration',
+    description:
+      'Designing and integrating robust RESTful and GraphQL APIs to connect systems seamlessly.',
   },
   {
-    icon: <Server size={32} />,
-    title: "Backend Architecture",
-    description: "Building secure, scalable server-side applications and databases using Node.js and PostgreSQL."
+    index: '05',
+    icon: Server,
+    title: 'Backend Architecture',
+    description:
+      'Building secure, scalable server-side applications and databases using Node.js and PostgreSQL.',
   },
   {
-    icon: <Terminal size={32} />,
-    title: "Custom Software",
-    description: "Developing tailored software solutions to solve specific business problems and automate workflows."
-  }
+    index: '06',
+    icon: Terminal,
+    title: 'Custom Software',
+    description:
+      'Developing tailored software solutions to solve specific business problems and automate workflows.',
+  },
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
 export default function ServicesSection() {
+  const { t } = useLanguage();
+
   return (
-    <section id="services" className="py-24 relative">
+    <section id="services" className="py-24 sm:py-32 border-b border-border">
       <div className="max-w-7xl mx-auto px-6">
-        <m.div 
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col gap-4 mb-16"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14"
         >
-          <h2 className="text-3xl md:text-5xl font-bold">
-            My <span className="text-primary">Services</span>
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-primary">
+            {t.services.eyebrow}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] mt-3">
+            {t.services.title}
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary rounded-full" />
         </m.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, idx) => (
+        <m.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          {services.map((service) => (
             <m.div
-              key={idx}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.24) }}
-              className="group p-8 rounded-3xl bg-surface border border-border hover:border-primary/50 hover:bg-surface-hover transition-all duration-300"
+              key={service.title}
+              variants={cardVariants}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="group p-7 rounded-2xl bg-surface border border-border hover:border-primary/50 hover:bg-surface-hover transition-colors duration-300 flex flex-col justify-between gap-6"
             >
-              <div className="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-background transition-all duration-300">
-                {service.icon}
+              <div className="w-11 h-11 rounded-xl bg-background border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background group-hover:scale-105 transition-all duration-300">
+                <service.icon size={20} />
               </div>
-              <h3 className="text-xl font-bold text-foreground mb-3">{service.title}</h3>
-              <p className="text-foreground/70 leading-relaxed text-sm">
-                {service.description}
-              </p>
+
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-2">{service.title}</h3>
+                <p className="text-sm text-foreground/65 leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
             </m.div>
           ))}
-        </div>
+        </m.div>
       </div>
     </section>
   );

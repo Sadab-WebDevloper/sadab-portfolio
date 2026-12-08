@@ -1,6 +1,7 @@
 'use client';
 import { m } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { Calendar, MapPin } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface ExperienceItem {
   role: string;
@@ -8,7 +9,6 @@ interface ExperienceItem {
   company: string;
   location: string;
   period: string;
-  isCurrent?: boolean;
   points: string[];
   tech: string[];
 }
@@ -45,7 +45,7 @@ const experiences: ExperienceItem[] = [
     badge: 'Summer Internship',
     company: 'UV Techsoft',
     location: 'Himmatnagar, Gujarat',
-    period: 'May 2024 · Summer Internship',
+    period: 'May 2024',
     points: [
       'Built a Tour and Travel Management System frontend covering booking flows and itinerary management.',
       'Implemented dynamic UI components and responsive cross-device layouts using core web technologies.',
@@ -55,87 +55,71 @@ const experiences: ExperienceItem[] = [
 ];
 
 export default function ExperienceSection() {
+  const { t } = useLanguage();
+
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="max-w-4xl mx-auto px-6">
+    <section id="experience" className="py-24 sm:py-32 border-b border-border">
+      <div className="max-w-7xl mx-auto px-6">
         <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col gap-4 mb-16"
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-14"
         >
-          <h2 className="text-3xl md:text-5xl font-bold">
-            Work <span className="text-primary">Experience</span>
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-primary">
+            {t.experience.eyebrow}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] mt-3">
+            {t.experience.title}
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary rounded-full" />
         </m.div>
 
-        <div className="relative space-y-8 before:absolute before:left-5 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-primary before:via-secondary/50 before:to-border">
+        <div className="divide-y divide-border border-y border-border">
           {experiences.map((exp, idx) => (
             <m.div
               key={`${exp.company}-${exp.role}`}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="relative flex items-start gap-6"
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ x: 4, transition: { duration: 0.2 } }}
+              className="py-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-start hover:bg-surface/40 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl transition-colors"
             >
-              {/* Timeline dot */}
-              <div
-                className={`relative z-10 flex items-center justify-center w-10 h-10 rounded-full border-4 border-background shadow shrink-0 mt-1 ${
-                  exp.isCurrent
-                    ? 'bg-primary text-background'
-                    : 'bg-surface border-border text-primary'
-                }`}
-              >
-                <Briefcase size={15} />
-              </div>
-
-              {/* Content Card */}
-              <div
-                className={`flex-1 p-6 rounded-3xl bg-surface border transition-colors ${
-                  exp.isCurrent
-                    ? 'border-primary/40 hover:border-primary/70'
-                    : 'border-border hover:border-primary/40'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                      exp.isCurrent
-                        ? 'bg-primary/15 text-primary border border-primary/30'
-                        : 'bg-secondary/15 text-secondary border border-secondary/30'
-                    }`}
-                  >
+              {/* Left Meta Column */}
+              <div className="lg:col-span-4 flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/25 whitespace-nowrap">
                     {exp.badge}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/60">
-                    <Calendar size={13} className="text-primary" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-foreground/55 whitespace-nowrap">
+                    <Calendar size={12} className="text-primary shrink-0" />
                     {exp.period}
                   </span>
                 </div>
+                <h3 className="text-xl font-bold text-foreground mt-1">{exp.company}</h3>
+                <span className="inline-flex items-center gap-1.5 text-xs text-foreground/50">
+                  <MapPin size={12} />
+                  {exp.location}
+                </span>
+              </div>
 
-                <h3 className="text-xl font-bold text-foreground">{exp.role}</h3>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 mb-4 text-sm text-foreground/65">
-                  <span className="font-medium text-foreground/85">{exp.company}</span>
-                  <span className="inline-flex items-center gap-1 text-foreground/55">
-                    <MapPin size={13} />
-                    {exp.location}
-                  </span>
-                </div>
-
-                <ul className="space-y-2 text-foreground/80 text-sm leading-relaxed mb-4 list-disc list-inside">
+              {/* Right Impact Column */}
+              <div className="lg:col-span-8 flex flex-col gap-4">
+                <h4 className="text-lg font-semibold text-foreground/95">{exp.role}</h4>
+                <ul className="space-y-2 text-sm text-foreground/70 leading-relaxed">
                   {exp.points.map((point, pointIdx) => (
-                    <li key={pointIdx}>{point}</li>
+                    <li key={pointIdx} className="flex items-start gap-2.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
-
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 pt-1">
                   {exp.tech.map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-background/70 text-primary border border-primary/20"
+                      className="px-2.5 py-1 text-xs font-mono rounded-md bg-surface text-foreground/80 border border-border"
                     >
                       {item}
                     </span>

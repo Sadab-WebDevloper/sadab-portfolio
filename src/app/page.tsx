@@ -11,7 +11,7 @@ const ContactSection = dynamic(() => import('@/components/sections/ContactSectio
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col w-full overflow-hidden">
+    <main className="flex min-h-screen flex-col w-full overflow-x-clip">
       <HeroSection />
       <AboutSection />
       <SkillsSection />

@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MotionProvider from '@/components/MotionProvider';
+import { LanguageProvider } from '@/context/LanguageContext';
 import GeminiChatLauncher from '@/components/GeminiChatLauncher';
 
 const geistSans = Geist({
@@ -30,13 +31,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
-      <body className="antialiased selection:bg-primary/30 selection:text-primary-dark overflow-x-hidden">
-        <MotionProvider>
-          <Navbar />
-          {children}
-          <Footer />
-          <GeminiChatLauncher />
-        </MotionProvider>
+      <body className="antialiased selection:bg-primary/30 selection:text-primary-dark overflow-x-clip">
+        <LanguageProvider>
+          <MotionProvider>
+            <Navbar />
+            {children}
+            <Footer />
+            <GeminiChatLauncher />
+          </MotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

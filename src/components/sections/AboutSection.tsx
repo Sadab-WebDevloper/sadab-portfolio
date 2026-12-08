@@ -1,6 +1,7 @@
 'use client';
 import { m } from 'framer-motion';
 import { Code, Database, Layers, LayoutGrid, Server, Zap } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const highlights = [
   {
@@ -35,68 +36,77 @@ const highlights = [
   },
 ];
 
-export default function AboutSection() {
-  return (
-    <section id="about" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col gap-4 mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold">
-            About <span className="text-primary">Me</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary rounded-full" />
-        </m.div>
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.07 },
+  },
+};
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+const itemVariants = {
+  hidden: { opacity: 0, y: 22, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
+
+export default function AboutSection() {
+  const { t } = useLanguage();
+
+  return (
+    <section id="about" className="py-24 sm:py-32 border-b border-border relative">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Exact Bio */}
           <m.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-foreground/80 space-y-5 text-base md:text-lg leading-relaxed"
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 lg:sticky lg:top-28"
           >
-            <p>
-              I&apos;m <span className="text-foreground font-semibold">Mohmad Sadab Mamu</span>, a Full Stack Engineer focused on architecting <span className="text-foreground font-medium">scalable web products</span>, resilient backend systems, and cohesive digital experiences from concept to production.
-            </p>
-            <p>
-              With strong expertise across the MERN stack, Next.js, TypeScript, and relational/NoSQL databases, I design modular <span className="text-foreground font-medium">system architectures</span> with clear separation of concerns—covering API design, authentication flows, state management, and structured data modeling built to grow alongside user demand.
-            </p>
-            <p>
-              On the frontend, I translate complex product requirements into <span className="text-foreground font-medium">reusable design systems</span> and responsive, accessible interfaces. I prioritize Core Web Vitals, clean maintainable code, and automated CI/CD workflows so every release remains fast, reliable, and easy to evolve.
-            </p>
-            <p>
-              Whether collaborating with cross-functional teams or driving end-to-end product builds, I combine pragmatic engineering judgment with a continuous commitment to modern web standards.
-            </p>
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-primary">
+              {t.about.eyebrow}
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.03em] mt-3 mb-6">
+              {t.about.titlePrefix} <span className="text-primary">{t.about.titleAccent}</span>
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-foreground/75 leading-relaxed">
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2}</p>
+              <p>{t.about.p3}</p>
+              <p>{t.about.p4}</p>
+            </div>
           </m.div>
 
+          {/* Right Column: High-Contrast Studio Grid */}
           <m.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="lg:col-span-7 grid sm:grid-cols-2 gap-4"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {highlights.map((item, idx) => (
-                <m.div
-                  key={idx}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-                  className="group p-5 rounded-2xl bg-surface border border-border hover:border-primary/50 transition-colors duration-300 flex flex-col gap-3"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-all">
-                    <item.icon size={22} className="text-primary" />
-                  </div>
-                  <h3 className="text-base font-bold text-foreground">{item.title}</h3>
-                  <p className="text-sm text-foreground/60 leading-snug">{item.desc}</p>
-                </m.div>
-              ))}
-            </div>
+            {highlights.map((item) => (
+              <m.div
+                key={item.title}
+                variants={itemVariants}
+                whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                className="group p-6 rounded-2xl bg-surface border border-border hover:border-primary/50 hover:bg-surface-hover transition-colors duration-300 flex flex-col justify-between gap-6"
+              >
+                <div className="w-10 h-10 rounded-xl bg-background border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background group-hover:scale-105 transition-all duration-300">
+                  <item.icon size={19} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-foreground mb-1.5">{item.title}</h3>
+                  <p className="text-sm text-foreground/60 leading-relaxed">{item.desc}</p>
+                </div>
+              </m.div>
+            ))}
           </m.div>
         </div>
       </div>
