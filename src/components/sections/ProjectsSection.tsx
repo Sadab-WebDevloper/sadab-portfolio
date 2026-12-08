@@ -16,6 +16,14 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Sama Tours & Travels',
+    description:
+      'A full-stack travel & holiday booking platform built with Next.js, Strapi v5 CMS, and PostgreSQL—featuring tour & booking management, custom quotes, WhatsApp integration, and verified Razorpay checkout.',
+    image: '/sama-tours.jpg',
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Strapi', 'PostgreSQL', 'Razorpay', 'Vercel', 'Render'],
+    liveUrl: 'https://sama-tours-travels.vercel.app/',
+  },
+  {
     title: 'Sadzo Food Delivery',
     description:
       'A full-stack food delivery platform featuring a real-time live GPS tracking system, restaurant & dish discovery, seamless cart and checkout, and instant order updates powered by Socket.io and Firebase.',

@@ -27,7 +27,7 @@ export default function HeroSection() {
 
   const stats = [
     { value: '1+ Year', label: t.hero.stat1Label },
-    { value: '8+', label: t.hero.stat2Label },
+    { value: '9+', label: t.hero.stat2Label },
     { value: 'MERN', label: t.hero.stat3Label },
   ];
 
