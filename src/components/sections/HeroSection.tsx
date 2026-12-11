@@ -129,12 +129,12 @@ export default function HeroSection() {
 
               {/* Minimal Floating Pill */}
               <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] font-mono uppercase tracking-[0.18em] text-primary">
+                {/* <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] font-mono uppercase tracking-[0.18em] text-primary">
                   <Sparkles size={11} /> {t.hero.liquidReveal}
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] font-mono uppercase tracking-[0.16em] text-foreground/80">
+                </span> */}
+                {/* <span className="px-2.5 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] font-mono uppercase tracking-[0.16em] text-foreground/80">
                   {t.hero.moveCursor}
-                </span>
+                </span> */}
               </div>
             </div>
           </m.div>
